@@ -1,0 +1,6 @@
+config.json
+.env
+__marimo__/
+__pycache__/
+.venv
+.history
