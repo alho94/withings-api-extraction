@@ -23,10 +23,9 @@ def _(mo):
     Withings API and pulls your first real data point: daily step counts for
     the last 7 days.
 
-    It is the runnable companion to the "Use Your Own Withings Data" section of
-    `04_transfer_workshop.ipynb`. See `README.md` in this folder for a full
-    explanation of every link used below (developer dashboard, API reference,
-    OAuth guide, and the Lovable callback page).
+    See `README.md` in this folder for a full explanation of every link used
+    below (developer dashboard, API reference, OAuth guide, and the Lovable
+    callback page).
 
     **Flow:** configure app credentials → open the Withings login page → log in
     and approve access → Withings redirects to a hosted page that shows you a
@@ -331,9 +330,6 @@ def _(mo):
     - Browse https://developer.withings.com/api-reference for other
       endpoints (`getmeas` for weight/body composition, `sleep` for sleep
       data, `heart` for ECG/heart rate).
-    - Reuse `find_most_active_day()` and `longest_streak()` from
-      `04_transfer_workshop.ipynb` on `activity_df` above once you have
-      more than 7 days of data.
     - If the access token expires, redo the authorize step (step 2) —
       this walkthrough doesn't implement refresh-token renewal.
     """)

@@ -1,13 +1,9 @@
 # Withings OAuth walkthrough
 
-A standalone, runnable companion to the optional "Use Your Own Withings Data"
-section of [`04_transfer_workshop.ipynb`](../docs/seminars/en/04_transfer_workshop.ipynb).
-It walks through the whole OAuth2 flow end to end and pulls your first real
-data point (daily step count) from the Withings API.
-
-The workshop notebook only prints a `.py` script as text; this folder gives
-you an actual interactive [marimo](https://marimo.io) notebook you can run,
-click through, and adapt.
+A standalone, runnable [marimo](https://marimo.io) notebook that walks
+through the whole OAuth2 flow end to end and pulls your first real data
+point (daily step count) from the Withings API. Run it, click through it,
+and adapt it.
 
 ## What you get
 
@@ -18,7 +14,7 @@ click through, and adapt.
 
 | Link | What it is | Why you need it |
 |---|---|---|
-| https://developer.withings.com/dashboard/ | Withings **developer dashboard**. Create a free developer account here, then register an "app" to get a `client_id` and `client_secret`. | You need your own app credentials if you don't want to depend on the shared classroom credentials baked into the seminar notebook. |
+| https://developer.withings.com/dashboard/ | Withings **developer dashboard**. Create a free developer account here, then register an "app" to get a `client_id` and `client_secret`. | You need your own app credentials to run this walkthrough. |
 | https://developer.withings.com/api-reference | Withings **API reference**. Full list of endpoints (`measure`, `getactivity`, `sleep`, `heart`, `user`, …), required parameters, and response shapes. | Use it to find other data you can pull once the walkthrough works (weight, heart rate, sleep, etc.). |
 | https://developer.withings.com/developer-guide/v3/integration-guide/public-health-data-api/get-access/oauth-web-flow | Withings **OAuth2 web-flow guide**. Describes the authorize → code → token exchange implemented in this notebook. | Background reading if you want to understand *why* each request looks the way it does. |
 | https://withings-token-show.lovable.app/ | A tiny page (built with [Lovable](https://lovable.dev)) that does one thing: read the `code` query parameter Withings puts on the redirect URL after login, and display it on screen. | Withings requires a callback URL to redirect to after login. This hosted page acts as that callback so you don't need to run a local web server just to catch one authorization code. |
@@ -34,14 +30,9 @@ click through, and adapt.
   pip install marimo requests python-dotenv
   ```
 - A Withings account with some activity data (the Health Mate app syncing
-  with your phone/watch is enough — see Part 4, Step 1 of the seminar
-  notebook).
-- Either:
-  - the shared classroom `client_id` / `client_secret` from
-    `04_transfer_workshop.ipynb` (fine for trying the flow once), **or**
-  - your own app registered at the developer dashboard above (recommended if
-    you'll be calling the API more than a few times, since the shared
-    classroom credentials share one rate-limit quota across everyone).
+  with your phone/watch is enough).
+- Your own app registered at the developer dashboard above, so you get a
+  `client_id` / `client_secret`.
 - A `.env` file in this folder with those credentials (copy `.env.example`
   and fill in real values):
   ```bash
@@ -96,11 +87,3 @@ This opens the notebook in your browser. Follow the cells top to bottom:
   brevity beyond being saved to `config.json` — re-run the authorize step if
   a call starts failing with an auth error rather than implementing token
   refresh for this one-off walkthrough.
-
-## Relationship to the seminar notebook
-
-`04_transfer_workshop.ipynb` only *prints* an equivalent script as a
-non-executed cell. This folder exists so the same flow can actually be run
-and inspected interactively, and so the external links involved (developer
-dashboard, API docs, the Lovable callback page) are documented in one place
-instead of scattered across markdown cells.
